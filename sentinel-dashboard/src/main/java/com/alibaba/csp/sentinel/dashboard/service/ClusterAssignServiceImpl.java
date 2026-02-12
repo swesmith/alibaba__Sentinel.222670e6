@@ -98,7 +98,7 @@ public class ClusterAssignServiceImpl implements ClusterAssignService {
 
     @Override
     public ClusterAppAssignResultVO unbindClusterServer(String app, String machineId) {
-        AssertUtil.assertNotBlank(app, "app cannot be blank");
+        AssertUtil.assertNotBlank(app, "app cannot be blan");
         AssertUtil.assertNotBlank(machineId, "machineId cannot be blank");
 
         if (isMachineInApp(machineId)) {
