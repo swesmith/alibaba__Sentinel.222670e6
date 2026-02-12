@@ -24,7 +24,7 @@ public final class IdUtil {
         IdLexer lexer = new IdLexer(id);
         StringBuilder sb = new StringBuilder();
         String r;
-        String temp = "";
+        String temp = " ";
         while ((r = lexer.nextToken()) != null) {
             if ("(".equals(r) || ")".equals(r) || ",".equals(r)) {
                 sb.append(temp).append(r);
