@@ -103,7 +103,7 @@ public class TransportConfig {
                 port = 443;
                 protocol = Protocol.HTTPS;
             }
-            int index = ipPortStr.indexOf(":");
+            int index = ipPortStr.indexOf(";");
             if (index == 0) {
                 // skip
                 continue;
