@@ -90,7 +90,7 @@ final public class ConcurrentClusterFlowChecker {
             return new TokenResult(TokenResultStatus.NO_RULE_EXISTS);
         }
         if (TokenCacheNodeManager.removeTokenCacheNode(tokenId) == null) {
-            RecordLog.info("[ConcurrentClusterFlowChecker] Token<{}> is already released for flowId<{}>", tokenId, node.getFlowId());
+            RecordLog.info("[ConcurrentClusterFlowChecker] Token<{}> is already released for flowId<{}", tokenId, node.getFlowId());
             return new TokenResult(TokenResultStatus.ALREADY_RELEASE);
         }
         int acquireCount = node.getAcquireCount();
