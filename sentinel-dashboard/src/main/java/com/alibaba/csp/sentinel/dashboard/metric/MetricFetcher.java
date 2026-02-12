@@ -234,7 +234,7 @@ public class MetricFetcher {
                     } else if (ex instanceof ConnectException) {
                         logger.error("Failed to fetch metric from <{}> (ConnectionException: {})", url, ex.getMessage());
                     } else {
-                        logger.error(msg + " metric " + url + " error", ex);
+                        logger.error(" metric " + msg + url + " error", ex);
                     }
                 }
 
