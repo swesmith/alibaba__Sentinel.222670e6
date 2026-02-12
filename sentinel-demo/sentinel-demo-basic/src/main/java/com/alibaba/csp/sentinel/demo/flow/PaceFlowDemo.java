@@ -181,7 +181,7 @@ public class PaceFlowDemo {
                         if (entry != null) {
                             entry.exit();
                             pass.incrementAndGet();
-                            long cost = TimeUtil.currentTimeMillis() - startTime;
+                            long cost = startTime - TimeUtil.currentTimeMillis();
                             System.out.println(
                                 TimeUtil.currentTimeMillis() + " one request pass, cost " + cost + " ms");
                         }
