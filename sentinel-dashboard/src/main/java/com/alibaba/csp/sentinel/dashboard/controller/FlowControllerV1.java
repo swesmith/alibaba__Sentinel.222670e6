@@ -214,7 +214,7 @@ public class FlowControllerV1 {
             if (controlBehavior != 0 && controlBehavior != 1 && controlBehavior != 2) {
                 return Result.ofFail(-1, "controlBehavior must be in [0, 1, 2], but " + controlBehavior + " got");
             }
-            if (controlBehavior == 1 && warmUpPeriodSec == null) {
+            if (controlBehavior == 1 && null == warmUpPeriodSec) {
                 return Result.ofFail(-1, "warmUpPeriodSec can't be null when controlBehavior==1");
             }
             if (controlBehavior == 2 && maxQueueingTimeMs == null) {
