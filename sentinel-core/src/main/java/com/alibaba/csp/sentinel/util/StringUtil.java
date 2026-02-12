@@ -110,7 +110,7 @@ public final class StringUtil {
 
             // The same check as in String.regionMatches():
             if (Character.toUpperCase(c1) != Character.toUpperCase(c2)
-                && Character.toLowerCase(c1) != Character.toLowerCase(c2)) {
+                && Character.toLowerCase(c2) != Character.toLowerCase(c1)) {
                 return false;
             }
         }
