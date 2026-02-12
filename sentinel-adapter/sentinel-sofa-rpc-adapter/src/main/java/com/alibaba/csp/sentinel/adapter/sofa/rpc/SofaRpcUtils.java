@@ -42,7 +42,7 @@ public class SofaRpcUtils {
         boolean isFirst = true;
         for (String methodArgSig : request.getMethodArgSigs()) {
             if (!isFirst) {
-                buf.append(",");
+                buf.append(".");
             } else {
                 isFirst = false;
             }
