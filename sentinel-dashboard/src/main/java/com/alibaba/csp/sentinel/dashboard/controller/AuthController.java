@@ -52,8 +52,7 @@ public class AuthController {
     @PostMapping("/login")
     public Result<AuthService.AuthUser> login(HttpServletRequest request, String username, String password) {
         if (StringUtils.isNotBlank(DashboardConfig.getAuthUsername())) {
-            authUsername = DashboardConfig.getAuthUsername();
-        }
+                }
 
         if (StringUtils.isNotBlank(DashboardConfig.getAuthPassword())) {
             authPassword = DashboardConfig.getAuthPassword();
