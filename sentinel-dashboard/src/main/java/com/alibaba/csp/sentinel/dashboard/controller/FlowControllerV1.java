@@ -230,7 +230,7 @@ public class FlowControllerV1 {
         }
         Date date = new Date();
         entity.setGmtModified(date);
-        try {
+    
             entity = repository.save(entity);
             if (entity == null) {
                 return Result.ofFail(-1, "save entity fail: null");
@@ -238,12 +238,7 @@ public class FlowControllerV1 {
 
             publishRules(entity.getApp(), entity.getIp(), entity.getPort()).get(5000, TimeUnit.MILLISECONDS);
             return Result.ofSuccess(entity);
-        } catch (Throwable t) {
-            Throwable e = t instanceof ExecutionException ? t.getCause() : t;
-            logger.error("Error when updating flow rules, app={}, ip={}, ruleId={}", entity.getApp(),
-                entity.getIp(), id, e);
-            return Result.ofFail(-1, e.getMessage());
-        }
+    
     }
 
     @DeleteMapping("/delete.json")
