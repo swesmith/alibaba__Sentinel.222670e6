@@ -44,8 +44,7 @@ public class SofaRpcUtils {
             if (!isFirst) {
                 buf.append(",");
             } else {
-                isFirst = false;
-            }
+                        }
 
             buf.append(methodArgSig);
         }
