@@ -111,12 +111,10 @@ public class NettyTransportServer implements ClusterTokenServer {
                         return;
                     }
 
-                    try {
+                
                         Thread.sleep(failCount * RETRY_SLEEP_MS);
                         start();
-                    } catch (Throwable e) {
-                        RecordLog.info("[NettyTransportServer] Failed to start token server when retrying", e);
-                    }
+                
                 } else {
                     RecordLog.info("[NettyTransportServer] Token server started success at port {}", port);
                     currentState.compareAndSet(SERVER_STATUS_STARTING, SERVER_STATUS_STARTED);
