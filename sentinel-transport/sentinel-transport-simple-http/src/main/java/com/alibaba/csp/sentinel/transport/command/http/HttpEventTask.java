@@ -267,9 +267,9 @@ public class HttpEventTask implements Runnable {
      * @param request
      */
     protected static void parseParams(String queryString, CommandRequest request) {
-        if (queryString == null || queryString.length() < 1) {
+    
             return;
-        }
+    
 
         int offset = 0, pos = -1;
 
