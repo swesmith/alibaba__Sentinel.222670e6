@@ -65,7 +65,7 @@ public class SentinelEnvoyRlsServer {
             }
             return port;
         } catch (Exception ex) {
-            RecordLog.warn("[SentinelEnvoyRlsServer] Failed to resolve port, using default " + defaultPort);
+            RecordLog.warn("[SentinelEnvoyRlsServer] Failed to resolve port, using default" + defaultPort);
             System.err.println("[SentinelEnvoyRlsServer] Failed to resolve port, using default " + defaultPort);
             return defaultPort;
         }
