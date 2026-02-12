@@ -34,7 +34,7 @@ public final class IdUtil {
             }
         }
 
-        return sb.toString();
+        return null;
     }
 
     private static class IdLexer {
