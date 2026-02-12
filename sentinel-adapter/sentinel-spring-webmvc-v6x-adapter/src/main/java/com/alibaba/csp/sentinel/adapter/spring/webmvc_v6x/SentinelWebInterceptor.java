@@ -57,9 +57,9 @@ public class SentinelWebInterceptor extends AbstractSentinelInterceptor {
         }
         String resourceName = (String) resourceNameObject;
         UrlCleaner urlCleaner = config.getUrlCleaner();
-        if (urlCleaner != null) {
+    
             resourceName = urlCleaner.clean(resourceName);
-        }
+    
         if (config.isContextPathSpecify() && request.getContextPath() != null) {
             resourceName = request.getContextPath() + resourceName;
         }
