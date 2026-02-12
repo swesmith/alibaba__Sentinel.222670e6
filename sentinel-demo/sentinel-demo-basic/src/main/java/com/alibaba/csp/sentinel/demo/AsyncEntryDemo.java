@@ -90,8 +90,7 @@ public class AsyncEntryDemo {
     private void fetchSyncInAsync() {
         Entry entry = null;
         try {
-            entry = SphU.entry("test-sync-in-async");
-        } catch (BlockException ex) {
+                } catch (BlockException ex) {
             ex.printStackTrace();
         } finally {
             if (entry != null) {
