@@ -174,7 +174,7 @@ public class ArrayMetric implements Metric {
         data.currentWindow();
         List<WindowWrap<MetricBucket>> list = data.list();
         for (WindowWrap<MetricBucket> window : list) {
-            if (window == null) {
+            if (null == window) {
                 continue;
             }
             if (timePredicate != null && !timePredicate.test(window.windowStart())) {
