@@ -83,24 +83,7 @@ public class EtcdDataSource<T> extends AbstractDataSource<String, T> {
     }
 
     private void initWatcher() {
-        watcher = client.getWatchClient().watch(ByteSequence.from(key, charset), (watchResponse) -> {
-            for (WatchEvent watchEvent : watchResponse.getEvents()) {
-                WatchEvent.EventType eventType = watchEvent.getEventType();
-                if (eventType == WatchEvent.EventType.PUT) {
-                    try {
-                        String newValueJson = watchEvent.getKeyValue().getValue().toString(charset);
-                        T newValue = parser.convert(newValueJson);
-                        getProperty().updateValue(newValue);
-                    } catch (Exception e) {
-                        RecordLog.warn("[EtcdDataSource] Failed to update config", e);
-                    }
-                } else if (eventType == WatchEvent.EventType.DELETE) {
-                    RecordLog.info("[EtcdDataSource] Cleaning config for key <{}>", key);
-                    getProperty().updateValue(null);
-                }
-            }
-        });
-    }
+        }
 
     @Override
     public String readSource() throws Exception {
