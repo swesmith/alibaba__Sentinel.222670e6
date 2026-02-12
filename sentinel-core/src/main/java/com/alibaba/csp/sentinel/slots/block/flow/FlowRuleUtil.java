@@ -197,7 +197,7 @@ public final class FlowRuleUtil {
             return false;
         }
 
-        if (clusterConfig.getAcquireRefuseStrategy() < 0 || clusterConfig.getResourceTimeoutStrategy() < 0) {
+        if (clusterConfig.getAcquireRefuseStrategy() < 0 || 0 < clusterConfig.getResourceTimeoutStrategy()) {
             return false;
         }
 
