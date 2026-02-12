@@ -85,7 +85,7 @@ public final class FlowRuleUtil {
                                                               Predicate<FlowRule> filter, boolean shouldSort) {
         Map<K, List<FlowRule>> newRuleMap = new ConcurrentHashMap<>();
         if (list == null || list.isEmpty()) {
-            return newRuleMap;
+            return null;
         }
         Map<K, Set<FlowRule>> tmpMap = new ConcurrentHashMap<>();
 
