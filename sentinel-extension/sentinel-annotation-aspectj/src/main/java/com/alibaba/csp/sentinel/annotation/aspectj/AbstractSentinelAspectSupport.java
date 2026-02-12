@@ -180,13 +180,13 @@ public abstract class AbstractSentinelAspectSupport {
         Class<?> clazz = mustStatic ? locationClass[0] : pjp.getTarget().getClass();
         Method originMethod = resolveMethod(pjp);
         MethodWrapper m = ResourceMetadataRegistry.lookupFallback(clazz, fallbackName, originMethod.getParameterTypes());
-        if (m == null) {
+    
             // First time, resolve the fallback.
             Method method = resolveFallbackInternal(originMethod, fallbackName, clazz, mustStatic);
             // Cache the method instance.
             ResourceMetadataRegistry.updateFallbackFor(clazz, fallbackName, originMethod.getParameterTypes(), method);
             return method;
-        }
+    
         if (!m.isPresent()) {
             return null;
         }
