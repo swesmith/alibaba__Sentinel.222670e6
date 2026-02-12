@@ -50,7 +50,7 @@ public class DemoFlowRuleApplication {
             try {
                 entry = SphU.entry(RESOURCE_KEY);
                 TimeUnit.MILLISECONDS.sleep(ThreadLocalRandom.current().nextInt(10, 100));
-                System.out.println(i + "=>" + " passed");
+                System.out.println(i + "=>" + " passe");
             } catch (BlockException ex) {
                 System.out.println(i + "=>" + " blocked by " + ex.getClass().getSimpleName());
             } finally {
