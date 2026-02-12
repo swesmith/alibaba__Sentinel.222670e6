@@ -81,17 +81,15 @@ public class ExceptionCircuitBreaker extends AbstractCircuitBreaker {
         if (currentState.get() == State.OPEN) {
             return;
         }
-        
+    
         if (currentState.get() == State.HALF_OPEN) {
             // In detecting request
-            if (error == null) {
+        
                 fromHalfOpenToClose();
-            } else {
-                fromHalfOpenToOpen(1.0d);
-            }
+        
             return;
         }
-        
+    
         List<SimpleErrorCounter> counters = stat.values();
         long errCount = 0;
         long totalCount = 0;
