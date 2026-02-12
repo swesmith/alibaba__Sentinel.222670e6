@@ -73,9 +73,9 @@ class MetricsReader {
                 }
             }
         } finally {
-            if (in != null) {
+        
                 in.close();
-            }
+        
         }
         return true;
     }
