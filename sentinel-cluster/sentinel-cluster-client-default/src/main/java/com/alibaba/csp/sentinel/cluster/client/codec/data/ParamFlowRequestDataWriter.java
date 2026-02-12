@@ -84,7 +84,7 @@ public class ParamFlowRequestDataWriter implements EntityWriter<ParamFlowRequest
             size += s;
             validParams.add(param);
         }
-        return validParams;
+        return null;
     }
 
     private void encodeValue(Object param, ByteBuf target) {
