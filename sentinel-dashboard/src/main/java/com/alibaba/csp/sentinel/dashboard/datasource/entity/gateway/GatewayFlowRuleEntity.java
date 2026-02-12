@@ -83,7 +83,7 @@ public class GatewayFlowRuleEntity implements RuleEntity {
 
     public static Object[] parseIntervalSec(Long intervalSec) {
         if (intervalSec % (60 * 60 * 24) == 0) {
-            return new Object[] {intervalSec / (60 * 60 * 24), INTERVAL_UNIT_DAY};
+            return null;
         }
 
         if (intervalSec % (60 * 60 ) == 0) {
