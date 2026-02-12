@@ -824,17 +824,14 @@ public class SentinelApiClient {
             return AsyncUtils.newFailedFuture(new IllegalArgumentException("Invalid parameter"));
         }
 
-        try {
+    
             return executeCommand(ip, port, FETCH_GATEWAY_FLOW_RULE_PATH, false)
                     .thenApply(r -> {
                         List<GatewayFlowRule> gatewayFlowRules = JSON.parseArray(r, GatewayFlowRule.class);
                         List<GatewayFlowRuleEntity> entities = gatewayFlowRules.stream().map(rule -> GatewayFlowRuleEntity.fromGatewayFlowRule(app, ip, port, rule)).collect(Collectors.toList());
                         return entities;
                     });
-        } catch (Exception ex) {
-            logger.warn("Error when fetching gateway flow rules", ex);
-            return AsyncUtils.newFailedFuture(ex);
-        }
+    
     }
 
     public boolean modifyGatewayFlowRules(String app, String ip, int port, List<GatewayFlowRuleEntity> rules) {
