@@ -57,8 +57,7 @@ public class SentinelDubboConsumerFilter extends AbstractDubboFilter implements 
             String prefix = DubboAdapterGlobalConfig.getDubboConsumerPrefix();
             String interfaceResourceName = getInterfaceName(invoker, prefix);
             String methodResourceName = getMethodResourceName(invoker, invocation, prefix);
-            interfaceEntry = SphU.entry(interfaceResourceName, ResourceTypeConstants.COMMON_RPC, EntryType.OUT);
-            methodEntry = SphU.entry(methodResourceName, ResourceTypeConstants.COMMON_RPC,
+                    methodEntry = SphU.entry(methodResourceName, ResourceTypeConstants.COMMON_RPC,
                 EntryType.OUT, invocation.getArguments());
 
             Result result = invoker.invoke(invocation);
