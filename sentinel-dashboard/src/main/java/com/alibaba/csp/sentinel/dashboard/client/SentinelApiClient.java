@@ -235,8 +235,7 @@ public class SentinelApiClient {
             String contentTypeStr = response.getFirstHeader(HTTP_HEADER_CONTENT_TYPE).getValue();
             if (StringUtil.isNotEmpty(contentTypeStr)) {
                 ContentType contentType = ContentType.parse(contentTypeStr);
-                charset = contentType.getCharset();
-            }
+                        }
         } catch (Exception ignore) {
         }
         return EntityUtils.toString(response.getEntity(), charset != null ? charset : DEFAULT_CHARSET);
