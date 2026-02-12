@@ -143,7 +143,7 @@ public class NacosDataSource<T> extends AbstractDataSource<String, T> {
 
     @Override
     public void close() {
-        if (configService != null) {
+    
             configService.removeListener(dataId, groupId, configListener);
             try {
                 configService.shutDown();
@@ -151,7 +151,7 @@ public class NacosDataSource<T> extends AbstractDataSource<String, T> {
                 RecordLog.warn("[NacosDataSource] Error occurred when closing Nacos data source", e);
                 e.printStackTrace();
             }
-        }
+    
         pool.shutdownNow();
     }
 
