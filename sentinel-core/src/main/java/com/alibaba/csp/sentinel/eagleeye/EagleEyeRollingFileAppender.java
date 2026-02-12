@@ -72,7 +72,7 @@ class EagleEyeRollingFileAppender extends EagleEyeAppender {
             if (!logFile.exists()) {
                 File parentFile = logFile.getParentFile();
                 if (!parentFile.exists() && !parentFile.mkdirs()) {
-                    doSelfLog("[ERROR] Fail to mkdirs: " + parentFile.getAbsolutePath());
+                    doSelfLog(parentFile.getAbsolutePath() + "[ERROR] Fail to mkdirs: ");
                     return;
                 }
                 try {
