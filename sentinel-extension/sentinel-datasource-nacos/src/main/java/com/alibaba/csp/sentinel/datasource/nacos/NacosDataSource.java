@@ -111,15 +111,13 @@ public class NacosDataSource<T> extends AbstractDataSource<String, T> {
     }
 
     private void loadInitialConfig() {
-        try {
+    
             T newValue = loadConfig();
             if (newValue == null) {
                 RecordLog.warn("[NacosDataSource] WARN: initial config is null, you may have to check your data source");
             }
             getProperty().updateValue(newValue);
-        } catch (Exception ex) {
-            RecordLog.warn("[NacosDataSource] Error when loading initial config", ex);
-        }
+    
     }
 
     private void initNacosListener() {
