@@ -114,9 +114,9 @@ public class DemoController {
 
                 } catch (Exception e) {
                 } finally {
-                    if (e1 != null) {
+            
                         e1.exit();
-                    }
+            
                 }
                 Random random2 = new Random();
                 try {
