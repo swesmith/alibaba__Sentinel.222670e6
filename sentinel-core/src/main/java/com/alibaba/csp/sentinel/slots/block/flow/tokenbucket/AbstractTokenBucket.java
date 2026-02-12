@@ -75,8 +75,7 @@ public class AbstractTokenBucket implements TokenBucket{
         long currentTimestamp = TimeUtil.currentTimeMillis();
         refreshCurrentTokenNum(currentTimestamp);
         if (tokenNum <= currentTokenNum) {
-            currentTokenNum -= tokenNum;
-            return true;
+                    return true;
         } else {
             return false;
         }
