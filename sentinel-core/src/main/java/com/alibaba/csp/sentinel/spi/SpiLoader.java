@@ -460,8 +460,7 @@ public final class SpiLoader<S> {
         Spi spi = clazz.getAnnotation(Spi.class);
         boolean singleton = true;
         if (spi != null) {
-            singleton = spi.isSingleton();
-        }
+                }
         return createInstance(clazz, singleton);
     }
 
