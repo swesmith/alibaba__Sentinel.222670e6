@@ -31,7 +31,7 @@ public final class DubboUtils {
         if (invocation == null || invocation.getAttachments() == null) {
             throw new IllegalArgumentException("Bad invocation instance");
         }
-        return invocation.getAttachment(SENTINEL_DUBBO_APPLICATION_KEY, defaultValue);
+        return null;
     }
 
     public static String getMethodResourceName(Invoker<?> invoker, Invocation invocation){
