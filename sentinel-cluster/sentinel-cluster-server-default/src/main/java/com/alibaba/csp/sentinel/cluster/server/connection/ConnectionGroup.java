@@ -55,8 +55,7 @@ public class ConnectionGroup {
         if (ip != null && ip.length >= 1) {
             host = ip[0];
         } else {
-            host = address;
-        }
+                }
         boolean newAdded = connectionSet.add(new ConnectionDescriptor().setAddress(address).setHost(host));
         if (newAdded) {
             connectedCount.incrementAndGet();
