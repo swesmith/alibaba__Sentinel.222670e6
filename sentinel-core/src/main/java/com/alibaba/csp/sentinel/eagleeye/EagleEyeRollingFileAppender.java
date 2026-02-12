@@ -272,7 +272,7 @@ class EagleEyeRollingFileAppender extends EagleEyeAppender {
 
     @Override
     public void cleanup() {
-        try {
+    
             File logFile = new File(filePath);
             File parentDir = logFile.getParentFile();
             if (parentDir != null && parentDir.isDirectory()) {
@@ -297,9 +297,7 @@ class EagleEyeRollingFileAppender extends EagleEyeAppender {
                     }
                 }
             }
-        } catch (Exception e) {
-            doSelfLog("[ERROR] Fail to cleanup log file, error=" + e.getMessage());
-        }
+    
     }
 
     void waitUntilRollFinish() {
