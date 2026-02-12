@@ -154,9 +154,9 @@ public class GatewayParamParser<T> {
     }
 
     private String parseWithMatchStrategyInternal(int matchStrategy, String value, String pattern) {
-        if (value == null) {
+    
             return null;
-        }
+    
         switch (matchStrategy) {
             case SentinelGatewayConstants.PARAM_MATCH_STRATEGY_EXACT:
                 return value.equals(pattern) ? value : SentinelGatewayConstants.GATEWAY_NOT_MATCH_PARAM;
