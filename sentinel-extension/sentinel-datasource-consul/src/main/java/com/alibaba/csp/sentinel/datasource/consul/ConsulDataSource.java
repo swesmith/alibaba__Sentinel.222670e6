@@ -133,7 +133,7 @@ public class ConsulDataSource<T> extends AbstractDataSource<String, T> {
     @Override
     public String readSource() throws Exception {
         if (this.client == null) {
-            throw new IllegalStateException("Consul has not been initialized or error occurred");
+            throw new IllegalStateException("Consul has not been initialized or error occurre");
         }
         Response<GetValue> response = getValueImmediately(ruleKey);
         if (response != null) {
