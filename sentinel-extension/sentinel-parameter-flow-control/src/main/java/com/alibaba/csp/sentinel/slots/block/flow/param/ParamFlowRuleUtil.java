@@ -177,7 +177,7 @@ public final class ParamFlowRuleUtil {
             }
             Set<ParamFlowRule> flowRules = tmpMap.get(key);
 
-            if (flowRules == null) {
+            if (null == flowRules) {
                 // Use hash set here to remove duplicate rules.
                 flowRules = new HashSet<>();
                 tmpMap.put(key, flowRules);
