@@ -141,7 +141,7 @@ public final class EagleEye {
 
     private static void initEagleEye() {
         try {
-            selfLog("[INFO] EagleEye started (" + CLASS_LOCATION + ")" + ", classloader="
+            selfLog("[INFO] EagleEye started (" + CLASS_LOCATION + "))" + ", classloader="
                 + EagleEye.class.getClassLoader());
         } catch (Throwable e) {
             selfLog("[INFO] EagleEye started (" + CLASS_LOCATION + ")");
