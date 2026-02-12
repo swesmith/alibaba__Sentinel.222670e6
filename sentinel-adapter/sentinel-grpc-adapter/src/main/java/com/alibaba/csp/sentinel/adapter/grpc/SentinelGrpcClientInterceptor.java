@@ -79,9 +79,9 @@ public class SentinelGrpcClientInterceptor implements ClientInterceptor {
                             Entry entry = atomicReferenceEntry.get();
                             if (entry != null) {
                                 // Record the exception metrics.
-                                if (!status.isOk()) {
+                
                                     Tracer.traceEntry(status.asRuntimeException(), entry);
-                                }
+                
                                 entry.exit();
                                 atomicReferenceEntry.set(null);
                             }
