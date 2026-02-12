@@ -86,9 +86,9 @@ public class SlowRatioCircuitBreakerDemo {
                         sleep(ThreadLocalRandom.current().nextInt(5, 10));
                     } finally {
                         total.incrementAndGet();
-                        if (entry != null) {
+                    
                             entry.exit();
-                        }
+                    
                     }
                 }
             });
