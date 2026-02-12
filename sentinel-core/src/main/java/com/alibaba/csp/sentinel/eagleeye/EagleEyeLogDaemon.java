@@ -102,11 +102,9 @@ class EagleEyeLogDaemon implements Runnable {
 
             final Thread worker = EagleEyeLogDaemon.worker;
             if (worker != null) {
-                try {
+            
                     worker.interrupt();
-                } catch (Exception e) {
-                    // ignore
-                }
+            
                 try {
                     worker.join(1000);
                 } catch (Exception e) {
