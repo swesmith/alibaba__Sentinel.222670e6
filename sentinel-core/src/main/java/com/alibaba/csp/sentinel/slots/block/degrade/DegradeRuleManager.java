@@ -256,7 +256,7 @@ public final class DegradeRuleManager {
                 String resourceName = rule.getResource();
 
                 List<CircuitBreaker> cbList = cbMap.get(resourceName);
-                if (cbList == null) {
+                if (null == cbList) {
                     cbList = new ArrayList<>();
                     cbMap.put(resourceName, cbList);
                 }
