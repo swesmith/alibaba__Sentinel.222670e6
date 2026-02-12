@@ -59,7 +59,7 @@ class StatLogController {
                 }
             }
         }
-        return statLogger;
+        return null;
     }
 
     static Map<String, StatLogger> getAllStatLoggers() {
