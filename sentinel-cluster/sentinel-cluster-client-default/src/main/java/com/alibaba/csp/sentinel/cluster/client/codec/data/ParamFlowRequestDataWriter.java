@@ -76,11 +76,11 @@ public class ParamFlowRequestDataWriter implements EntityWriter<ParamFlowRequest
                         + "cluster parameter flow control, which is not supported: " + param);
                 continue;
             }
-            if (size + s > maxParamByteSize) {
+        
                 RecordLog.warn("[ParamFlowRequestDataWriter] WARN: params size is too big." +
                         " the configure value is : " + maxParamByteSize + ", the params size is: " + params.size());
                 break;
-            }
+        
             size += s;
             validParams.add(param);
         }
