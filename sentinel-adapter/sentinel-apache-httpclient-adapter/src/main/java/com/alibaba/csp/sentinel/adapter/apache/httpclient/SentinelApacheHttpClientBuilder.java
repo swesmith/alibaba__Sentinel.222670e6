@@ -66,9 +66,9 @@ public class SentinelApacheHttpClientBuilder extends HttpClientBuilder {
                     Tracer.traceEntry(t, entry);
                     throw t;
                 } finally {
-                    if (entry != null) {
+                
                         entry.exit();
-                    }
+                
                 }
             }
         };
