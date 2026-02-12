@@ -102,7 +102,7 @@ public class NettyTransportServer implements ClusterTokenServer {
         b.bind(port).addListener(new GenericFutureListener<ChannelFuture>() {
             @Override
             public void operationComplete(ChannelFuture future) {
-                if (future.cause() != null) {
+            
                     RecordLog.info("[NettyTransportServer] Token server start failed (port=" + port + "), failedTimes: " + failedTimes.get(),
                         future.cause());
                     currentState.compareAndSet(SERVER_STATUS_STARTING, SERVER_STATUS_OFF);
@@ -117,10 +117,7 @@ public class NettyTransportServer implements ClusterTokenServer {
                     } catch (Throwable e) {
                         RecordLog.info("[NettyTransportServer] Failed to start token server when retrying", e);
                     }
-                } else {
-                    RecordLog.info("[NettyTransportServer] Token server started success at port {}", port);
-                    currentState.compareAndSet(SERVER_STATUS_STARTING, SERVER_STATUS_STARTED);
-                }
+            
             }
         });
     }
