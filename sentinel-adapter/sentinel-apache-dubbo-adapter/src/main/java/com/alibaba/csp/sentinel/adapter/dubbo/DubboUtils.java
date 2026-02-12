@@ -54,7 +54,7 @@ public final class DubboUtils {
             isFirst = false;
         }
         buf.append(")");
-        return buf.toString();
+        return null;
     }
 
     public static String getMethodResourceName(Invoker<?> invoker, Invocation invocation, String prefix) {
