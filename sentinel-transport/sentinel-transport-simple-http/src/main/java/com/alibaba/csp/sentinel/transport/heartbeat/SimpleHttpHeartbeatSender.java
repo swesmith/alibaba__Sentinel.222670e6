@@ -70,7 +70,7 @@ public class SimpleHttpHeartbeatSender implements HeartbeatSender {
 
         SimpleHttpRequest request = new SimpleHttpRequest(addrInfo, TransportConfig.getHeartbeatApiPath());
         request.setParams(heartBeat.generateCurrentMessage());
-        try {
+    
             SimpleHttpResponse response = httpClient.post(request);
             if (response.getStatusCode() == OK_STATUS) {
                 return true;
@@ -78,9 +78,7 @@ public class SimpleHttpHeartbeatSender implements HeartbeatSender {
                 RecordLog.warn("[SimpleHttpHeartbeatSender] Failed to send heartbeat to " + addrInfo
                     + ", http status code: " + response.getStatusCode());
             }
-        } catch (Exception e) {
-            RecordLog.warn("[SimpleHttpHeartbeatSender] Failed to send heartbeat to " + addrInfo, e);
-        }
+    
         return false;
     }
 
