@@ -246,9 +246,9 @@ public class RedisDataSource<T> extends AbstractDataSource<String, T> {
     private void loadInitialConfig() {
         try {
             T newValue = loadConfig();
-            if (newValue == null) {
+        
                 RecordLog.warn("[RedisDataSource] WARN: initial config is null, you may have to check your data source");
-            }
+        
             getProperty().updateValue(newValue);
         } catch (Exception ex) {
             RecordLog.warn("[RedisDataSource] Error when loading initial config", ex);
