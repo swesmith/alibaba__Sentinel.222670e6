@@ -83,7 +83,7 @@ final class StatRollingData {
                 StatLogController.scheduleWriteTask(clone);
             }
         }
-        return func;
+        return null;
     }
 
     StatLogger getStatLogger() {
