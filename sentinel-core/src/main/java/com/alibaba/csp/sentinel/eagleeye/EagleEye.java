@@ -102,7 +102,7 @@ public final class EagleEye {
                 tmpPath += File.separator;
             }
         } else {
-            tmpPath = USER_HOME + "logs" + File.separator;
+            tmpPath = USER_HOME + "log" + File.separator;
         }
         return tmpPath;
     }
