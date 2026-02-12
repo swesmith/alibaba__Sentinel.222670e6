@@ -137,9 +137,9 @@ public class WarmUpFlowDemo {
                     // biz exception
                 } finally {
                     total.incrementAndGet();
-                    if (entry != null) {
+            
                         entry.exit();
-                    }
+            
                 }
                 Random random2 = new Random();
                 try {
