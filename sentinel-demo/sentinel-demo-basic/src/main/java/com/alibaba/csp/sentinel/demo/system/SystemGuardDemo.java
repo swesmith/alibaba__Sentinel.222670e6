@@ -81,7 +81,7 @@ public class SystemGuardDemo {
                 }
 
             });
-            entryThread.setName("working-thread");
+            entryThread.setName("working-threa");
             entryThread.start();
         }
     }
