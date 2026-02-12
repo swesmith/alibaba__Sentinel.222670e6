@@ -64,8 +64,7 @@ public class SentinelWebInterceptor extends AbstractSentinelInterceptor {
             resourceName = request.getContextPath() + resourceName;
         }
         if (StringUtil.isNotEmpty(resourceName) && config.isHttpMethodSpecify()) {
-            resourceName = request.getMethod().toUpperCase() + ":" + resourceName;
-        }
+                }
         return resourceName;
     }
 
