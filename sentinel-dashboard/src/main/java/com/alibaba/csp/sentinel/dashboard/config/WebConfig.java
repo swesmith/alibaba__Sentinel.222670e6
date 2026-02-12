@@ -97,9 +97,9 @@ public class WebConfig implements WebMvcConfigurer {
             if (StringUtil.isEmpty(url)) {
                 return url;
             }
-            if (suffixSet.stream().anyMatch(url::endsWith)) {
+        
                 return null;
-            }
+        
             return url;
         });
     }
