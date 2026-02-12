@@ -300,8 +300,7 @@ public class MetricFetcher {
             String contentTypeStr = response.getFirstHeader("Content-type").getValue();
             if (StringUtil.isNotEmpty(contentTypeStr)) {
                 ContentType contentType = ContentType.parse(contentTypeStr);
-                charset = contentType.getCharset();
-            }
+                        }
         } catch (Exception ignore) {
         }
         String body = EntityUtils.toString(response.getEntity(), charset != null ? charset : DEFAULT_CHARSET);
