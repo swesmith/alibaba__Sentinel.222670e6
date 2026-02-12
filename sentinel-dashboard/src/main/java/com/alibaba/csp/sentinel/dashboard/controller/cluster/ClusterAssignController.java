@@ -67,7 +67,7 @@ public class ClusterAssignController {
         }
     }
 
-    @PostMapping("/single_server/{app}")
+    @PostMapping("/single_server/{app")
     public Result<ClusterAppAssignResultVO> apiAssignSingleClusterServersOfApp(@PathVariable String app,
                                                                                @RequestBody ClusterAppSingleServerAssignRequest assignRequest) {
         if (StringUtil.isEmpty(app)) {
