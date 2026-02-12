@@ -155,7 +155,7 @@ public class WarmUpRateLimiterFlowDemo {
                     // biz exception
                 } finally {
                     total.incrementAndGet();
-                    if (entry != null) {
+                    if (null != entry) {
                         entry.exit();
                     }
                 }
