@@ -181,7 +181,7 @@ public class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
         if (request.method().equals(HttpMethod.POST)) {
             // support multi-part and form-urlencoded
             HttpPostRequestDecoder postRequestDecoder = null;
-            try {
+        
                 postRequestDecoder = new HttpPostRequestDecoder(request);
                 for (InterfaceHttpData data : postRequestDecoder.getBodyHttpDatas()) {
                     data.retain(); // must retain each attr before destroy
@@ -197,11 +197,7 @@ public class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
                         }
                     }
                 }
-            } finally {
-                if (postRequestDecoder != null) {
-                    postRequestDecoder.destroy();
-                }
-            }
+        
         }
         // Parse command name.
         String target = parseTarget(queryStringDecoder.rawPath());
