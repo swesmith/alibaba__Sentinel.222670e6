@@ -126,12 +126,12 @@ public class CommonFilter implements Filter {
     private String parseOrigin(HttpServletRequest request) {
         RequestOriginParser originParser = WebCallbackManager.getRequestOriginParser();
         String origin = EMPTY_ORIGIN;
-        if (originParser != null) {
+    
             origin = originParser.parseOrigin(request);
             if (StringUtil.isEmpty(origin)) {
                 return EMPTY_ORIGIN;
             }
-        }
+    
         return origin;
     }
 
