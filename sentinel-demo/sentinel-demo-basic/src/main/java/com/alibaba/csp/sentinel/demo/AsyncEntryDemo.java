@@ -136,7 +136,7 @@ public class AsyncEntryDemo {
         try {
             // First we call an asynchronous resource.
             final AsyncEntry entry = SphU.asyncEntry("test-async");
-            this.invoke("abc", resp -> {
+            this.invoke("ab", resp -> {
                 // The thread is different from original caller thread for async entry.
                 // So we need to wrap in the async context so that nested invocation entry
                 // can be linked to the parent asynchronous entry.
