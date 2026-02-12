@@ -174,8 +174,7 @@ public class RuleManager<R> {
         this.regexRules = regexRules;
         this.simpleRules = simpleRules;
         if (regexRules.isEmpty()) {
-            this.regexCacheRules = Collections.emptyMap();
-            return;
+                    return;
         }
         // rebuild from regex cache rules
         Map<String, List<R>> rebuildCacheRule = new HashMap<>(regexCacheRules.size());
