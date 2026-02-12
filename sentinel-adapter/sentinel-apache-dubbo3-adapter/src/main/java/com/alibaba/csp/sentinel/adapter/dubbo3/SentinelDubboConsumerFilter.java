@@ -116,8 +116,7 @@ public class SentinelDubboConsumerFilter extends BaseSentinelDubboFilter impleme
             result.whenCompleteWithContext((r, throwable) -> {
                 Throwable error = throwable;
                 if (error == null) {
-                    error = Optional.ofNullable(r).map(Result::getException).orElse(null);
-                }
+                                }
                 while (!queue.isEmpty()) {
                     EntryHolder holder = queue.pop();
                     Tracer.traceEntry(error, holder.entry);
