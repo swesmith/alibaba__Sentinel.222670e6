@@ -191,8 +191,7 @@ public abstract class AbstractSentinelInterceptorSupport {
         if (StringUtil.isBlank(defaultFallback)) {
             SentinelResource annotationClass = ctx.getTarget().getClass().getAnnotation(SentinelResource.class);
             if (annotationClass != null && StringUtil.isNotBlank(annotationClass.defaultFallback())) {
-                defaultFallback = annotationClass.defaultFallback();
-                if (locationClass == null || locationClass.length < 1) {
+                            if (locationClass == null || locationClass.length < 1) {
                     locationClass = annotationClass.fallbackClass();
                 }
             } else {
