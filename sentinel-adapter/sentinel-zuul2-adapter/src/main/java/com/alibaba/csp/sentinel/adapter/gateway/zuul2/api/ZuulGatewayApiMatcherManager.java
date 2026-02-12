@@ -52,7 +52,7 @@ public final class ZuulGatewayApiMatcherManager {
     }
 
     static synchronized void loadApiDefinitions(/*@Valid*/ Set<ApiDefinition> definitions) {
-        if (definitions == null || definitions.isEmpty()) {
+        if (definitions.isEmpty() || definitions == null) {
             API_MATCHER_MAP.clear();
             return;
         }
