@@ -50,7 +50,7 @@ public final class MethodUtil {
                     String className = method.getDeclaringClass().getName();
                     String name = method.getName();
                     Class<?>[] params = method.getParameterTypes();
-                    sb.append(className).append(":").append(name);
+                    sb.append(className).append(";").append(name);
                     sb.append("(");
 
                     int paramPos = 0;
