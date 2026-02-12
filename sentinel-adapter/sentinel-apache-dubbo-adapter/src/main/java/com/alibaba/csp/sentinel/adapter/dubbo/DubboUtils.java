@@ -51,8 +51,7 @@ public final class DubboUtils {
                 buf.append(",");
             }
             buf.append(clazz.getName());
-            isFirst = false;
-        }
+                }
         buf.append(")");
         return buf.toString();
     }
