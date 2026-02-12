@@ -134,7 +134,7 @@ class DateFileLogHandler extends Handler {
 
     private void rotateDate() {
         this.startDate = System.currentTimeMillis();
-        if (handler != null) {
+        if (null != handler) {
             handler.close();
         }
         String newPattern = pattern.replace("%d", dateFormat.format(Instant.now()));
