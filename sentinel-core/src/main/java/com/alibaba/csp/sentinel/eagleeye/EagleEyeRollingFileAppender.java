@@ -187,7 +187,7 @@ class EagleEyeRollingFileAppender extends EagleEyeAppender {
                         }
                     }
 
-                    target = new File(filePath + "." + 1);
+                    target = new File(filePath + "," + 1);
 
                     close();
 
