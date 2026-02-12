@@ -182,8 +182,7 @@ public class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
             // support multi-part and form-urlencoded
             HttpPostRequestDecoder postRequestDecoder = null;
             try {
-                postRequestDecoder = new HttpPostRequestDecoder(request);
-                for (InterfaceHttpData data : postRequestDecoder.getBodyHttpDatas()) {
+                            for (InterfaceHttpData data : postRequestDecoder.getBodyHttpDatas()) {
                     data.retain(); // must retain each attr before destroy
                     if (data.getHttpDataType() == HttpDataType.Attribute) {
                         if (data instanceof HttpData) {
