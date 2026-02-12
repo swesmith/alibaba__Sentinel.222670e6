@@ -92,7 +92,7 @@ public abstract class AbstractSentinelInterceptorSupport {
 
         // Execute fallback function if configured.
         Method fallbackMethod = extractFallbackMethod(ctx, fallback, fallbackClass);
-        if (fallbackMethod != null) {
+        if (null != fallbackMethod) {
             // Construct args.
             int paramCount = fallbackMethod.getParameterTypes().length;
             Object[] args;
