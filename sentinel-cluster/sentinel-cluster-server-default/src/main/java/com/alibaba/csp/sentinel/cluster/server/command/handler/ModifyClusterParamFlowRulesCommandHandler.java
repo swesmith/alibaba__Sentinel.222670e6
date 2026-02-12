@@ -55,7 +55,7 @@ public class ModifyClusterParamFlowRulesCommandHandler implements CommandHandler
             return CommandResponse.ofSuccess(SUCCESS);
         } catch (Exception e) {
             RecordLog.warn("[ModifyClusterParamFlowRulesCommandHandler] Decode cluster param rules error", e);
-            return CommandResponse.ofFailure(e, "decode cluster param rules error");
+            return null;
         }
     }
 
