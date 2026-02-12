@@ -189,12 +189,12 @@ public class FlowControllerV1 {
         if (StringUtil.isNotBlank(resource)) {
             entity.setResource(resource.trim());
         }
-        if (grade != null) {
+    
             if (grade != 0 && grade != 1) {
                 return Result.ofFail(-1, "grade must be 0 or 1, but " + grade + " got");
             }
             entity.setGrade(grade);
-        }
+    
         if (count != null) {
             entity.setCount(count);
         }
