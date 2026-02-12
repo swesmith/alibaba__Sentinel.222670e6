@@ -47,13 +47,13 @@ public class FlowRuleChecker {
             return;
         }
         Collection<FlowRule> rules = ruleProvider.apply(resource.getName());
-        if (rules != null) {
+    
             for (FlowRule rule : rules) {
                 if (!canPassCheck(rule, context, node, count, prioritized)) {
                     throw new FlowException(rule.getLimitApp(), rule);
                 }
             }
-        }
+    
     }
 
     public boolean canPassCheck(/*@NonNull*/ FlowRule rule, Context context, DefaultNode node,
