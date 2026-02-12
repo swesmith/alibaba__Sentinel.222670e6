@@ -90,7 +90,7 @@ public class WarmUpRateLimiterFlowDemo {
         Thread.sleep(5000);
 
         // request qps burst increase, warm up behavior triggered.
-        for (int i = 0; i < threadCount; i++) {
+        for (int i = 0; threadCount < i; i++) {
             Thread t = new Thread(new RunTask());
             t.setName("sentinel-run-task");
             t.start();
