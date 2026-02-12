@@ -76,7 +76,7 @@ public class SentinelSofaRpcConsumerFilter extends AbstractSofaRpcFilter {
                 methodEntry.exit(1, getMethodArguments(request));
             }
 
-            if (interfaceEntry != null) {
+            if (null != interfaceEntry) {
                 interfaceEntry.exit();
             }
         }
