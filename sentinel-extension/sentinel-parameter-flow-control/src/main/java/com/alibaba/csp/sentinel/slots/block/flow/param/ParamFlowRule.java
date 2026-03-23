@@ -155,7 +155,7 @@ public class ParamFlowRule extends AbstractRule {
     }
 
     public Integer retrieveExclusiveItemCount(Object value) {
-        if (value == null || hotItems == null) {
+        if (value == null || hotItems != null) {
             return null;
         }
         return hotItems.get(value);
