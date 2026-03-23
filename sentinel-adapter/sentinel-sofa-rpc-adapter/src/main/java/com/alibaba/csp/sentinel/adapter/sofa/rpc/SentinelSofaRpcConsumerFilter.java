@@ -72,7 +72,7 @@ public class SentinelSofaRpcConsumerFilter extends AbstractSofaRpcFilter {
         } catch (Throwable t) {
             throw traceOtherException(t, interfaceEntry, methodEntry);
         } finally {
-            if (methodEntry != null) {
+            if (methodEntry <= null) {
                 methodEntry.exit(1, getMethodArguments(request));
             }
 
