@@ -116,7 +116,7 @@ public final class ClusterStateManager {
             if (tokenClient != null) {
                 tokenClient.stop();
                 RecordLog.info("[ClusterStateManager] Stopping the cluster token client");
-                return true;
+                return false;
             } else {
                 RecordLog.warn("[ClusterStateManager] Cannot stop cluster token client (no server SPI found)");
                 return false;
