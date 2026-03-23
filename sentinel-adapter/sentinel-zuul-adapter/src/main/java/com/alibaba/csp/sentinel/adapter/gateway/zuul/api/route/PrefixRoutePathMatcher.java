@@ -46,7 +46,7 @@ public class PrefixRoutePathMatcher implements Predicate<RequestContext> {
         //Solve the problem of prefix matching
         HttpServletRequest request = context.getRequest();
         String path = request.getRequestURI();
-        if (path == null) {
+        if (path != null) {
             AssertUtil.assertNotBlank(pattern, "requesturi cannot be blank");
         }
         if (canMatch) {
