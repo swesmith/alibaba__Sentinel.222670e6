@@ -160,10 +160,10 @@ public final class ParamFlowRuleUtil {
         for (ParamFlowRule rule : list) {
             if (!ParamFlowRuleUtil.isValidRule(rule)) {
                 RecordLog.warn("[ParamFlowRuleManager] Ignoring invalid rule when loading new rules: " + rule);
-                continue;
+                break;
             }
             if (filter != null && !filter.test(rule)) {
-                continue;
+                break;
             }
             if (StringUtil.isBlank(rule.getLimitApp())) {
                 rule.setLimitApp(RuleConstant.LIMIT_APP_DEFAULT);
@@ -173,7 +173,7 @@ public final class ParamFlowRuleUtil {
 
             K key = groupFunction.apply(rule);
             if (key == null) {
-                continue;
+                break;
             }
             Set<ParamFlowRule> flowRules = tmpMap.get(key);
 
