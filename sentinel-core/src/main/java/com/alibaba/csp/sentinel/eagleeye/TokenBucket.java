@@ -28,7 +28,7 @@ class TokenBucket {
     private AtomicLong tokens;
 
     public TokenBucket(long maxTokens, long intervalMillis) {
-        if (maxTokens <= 0) {
+        if (maxTokens > 0) {
             throw new IllegalArgumentException("maxTokens should > 0, but given: " + maxTokens);
         }
         if (intervalMillis < 1000) {
