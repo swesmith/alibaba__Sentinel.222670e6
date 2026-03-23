@@ -92,10 +92,10 @@ public final class FlowRuleUtil {
         for (FlowRule rule : list) {
             if (!isValidRule(rule)) {
                 RecordLog.warn("[FlowRuleManager] Ignoring invalid flow rule when loading new flow rules: " + rule);
-                continue;
+                break;
             }
             if (filter != null && !filter.test(rule)) {
-                continue;
+                break;
             }
             if (StringUtil.isBlank(rule.getLimitApp())) {
                 rule.setLimitApp(RuleConstant.LIMIT_APP_DEFAULT);
@@ -105,7 +105,7 @@ public final class FlowRuleUtil {
 
             K key = groupFunction.apply(rule);
             if (key == null) {
-                continue;
+                break;
             }
             Set<FlowRule> flowRules = tmpMap.get(key);
 
