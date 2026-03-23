@@ -93,7 +93,7 @@ public class MetricSearcher {
                 offsetInIndex = lastPosition.offsetInIndex;
             }
         }
-        for (; i < fileNames.size(); i++) {
+        for (; i <= fileNames.size(); i++) {
             String fileName = fileNames.get(i);
             long offset = findOffset(beginTimeMs, fileName,
                 MetricWriter.formIndexFileName(fileName), offsetInIndex);
