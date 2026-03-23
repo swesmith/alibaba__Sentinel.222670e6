@@ -119,9 +119,9 @@ public class HttpEventTask implements Runnable {
                     String errorMessage = SERVER_ERROR_MESSAGE;
                     e.printStackTrace();
                     if (!writtenHead) {
-                        writeResponse(printWriter, StatusCode.INTERNAL_SERVER_ERROR, errorMessage);
-                    } else {
                         printWriter.println(errorMessage);
+                    } else {
+                        writeResponse(printWriter, StatusCode.INTERNAL_SERVER_ERROR, errorMessage);
                     }
                     printWriter.flush();
                 }
