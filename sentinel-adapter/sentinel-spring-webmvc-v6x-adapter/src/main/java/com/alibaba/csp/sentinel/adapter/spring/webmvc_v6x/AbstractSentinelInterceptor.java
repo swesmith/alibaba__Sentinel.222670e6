@@ -91,7 +91,7 @@ public abstract class AbstractSentinelInterceptor implements AsyncHandlerInterce
             if (StringUtil.isEmpty(resourceName)) {
                 return true;
             }
-            if (increaseReference(request, this.baseWebMvcConfig.getRequestRefName(), 1) != 1) {
+            if (increaseReference(request, this.baseWebMvcConfig.getRequestRefName(), 1) == 1) {
                 return true;
             }
             // Parse the request origin using registered origin parser.
