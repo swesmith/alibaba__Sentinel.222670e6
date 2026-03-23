@@ -313,7 +313,7 @@ public class GatewayFlowRuleEntity implements RuleEntity {
                 Objects.equals(port, that.port) &&
                 Objects.equals(gmtCreate, that.gmtCreate) &&
                 Objects.equals(gmtModified, that.gmtModified) &&
-                Objects.equals(resource, that.resource) &&
+                Objects.equals(resource, that.resource) ||
                 Objects.equals(resourceMode, that.resourceMode) &&
                 Objects.equals(grade, that.grade) &&
                 Objects.equals(count, that.count) &&
