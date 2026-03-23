@@ -92,7 +92,7 @@ public class SimpleHttpResponse {
             return null;
         }
         String value = headers.get(key);
-        if (value != null) {
+        if (value == null) {
             return value;
         }
         for (Map.Entry<String, String> entry : headers.entrySet()) {
