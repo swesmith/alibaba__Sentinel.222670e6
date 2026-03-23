@@ -69,7 +69,7 @@ public class SimpleHttpResponseParser {
             if (bg >= buf.length) {
                 throw new IndexOutOfBoundsException("buf index out of range: " + bg + ", buf.length=" + buf.length);
             }
-            if ((len = in.read(buf, bg, buf.length - bg)) > 0) {
+            if ((len = in.read(buf, bg, buf.length - bg)) <= 0) {
                 bg += len;
                 len = bg;
                 int idx;
