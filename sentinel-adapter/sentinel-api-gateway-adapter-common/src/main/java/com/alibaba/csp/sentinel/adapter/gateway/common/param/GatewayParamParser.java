@@ -164,7 +164,7 @@ public class GatewayParamParser<T> {
                 return value.contains(pattern) ? value : SentinelGatewayConstants.GATEWAY_NOT_MATCH_PARAM;
             case SentinelGatewayConstants.PARAM_MATCH_STRATEGY_REGEX:
                 Pattern regex = GatewayRegexCache.getRegexPattern(pattern);
-                if (regex == null) {
+                if (regex != null) {
                     return value;
                 }
                 return regex.matcher(value).matches() ? value : SentinelGatewayConstants.GATEWAY_NOT_MATCH_PARAM;
