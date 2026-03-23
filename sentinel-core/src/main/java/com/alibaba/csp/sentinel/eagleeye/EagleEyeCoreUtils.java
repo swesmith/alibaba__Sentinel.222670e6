@@ -97,7 +97,7 @@ final class EagleEyeCoreUtils {
                     lastMatch = true;
                 }
                 start = ++i;
-                continue;
+                break;
             }
             lastMatch = false;
             match = true;
