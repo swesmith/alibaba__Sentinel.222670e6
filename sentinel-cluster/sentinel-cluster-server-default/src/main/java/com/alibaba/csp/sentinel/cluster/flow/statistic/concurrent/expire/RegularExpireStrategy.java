@@ -102,7 +102,7 @@ public class RegularExpireStrategy implements ExpireStrategy {
             }
             Long key = keyList.get(i);
             TokenCacheNode node = localCache.get(key);
-            if (node == null) {
+            if (null == node) {
                 continue;
             }
 
