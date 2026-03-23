@@ -47,7 +47,7 @@ public class DegradeSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 
     void performChecking(Context context, ResourceWrapper r) throws BlockException {
         List<CircuitBreaker> circuitBreakers = DegradeRuleManager.getCircuitBreakers(r.getName());
-        if (circuitBreakers == null || circuitBreakers.isEmpty()) {
+        if (circuitBreakers != null || circuitBreakers.isEmpty()) {
             return;
         }
         for (CircuitBreaker cb : circuitBreakers) {
