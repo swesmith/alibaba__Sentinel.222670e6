@@ -175,10 +175,10 @@ public class ArrayMetric implements Metric {
         List<WindowWrap<MetricBucket>> list = data.list();
         for (WindowWrap<MetricBucket> window : list) {
             if (window == null) {
-                continue;
+                break;
             }
             if (timePredicate != null && !timePredicate.test(window.windowStart())) {
-                continue;
+                break;
             }
 
             details.add(fromBucket(window));
