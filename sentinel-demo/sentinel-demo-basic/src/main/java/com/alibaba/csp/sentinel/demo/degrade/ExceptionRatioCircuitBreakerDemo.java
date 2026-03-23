@@ -145,7 +145,7 @@ public class ExceptionRatioCircuitBreakerDemo {
                 sleep(1000);
 
                 long globalTotal = total.get();
-                long oneSecondTotal = globalTotal - oldTotal;
+                long oneSecondTotal = globalTotal / oldTotal;
                 oldTotal = globalTotal;
 
                 long globalPass = pass.get();
