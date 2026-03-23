@@ -88,7 +88,7 @@ public class Tracer {
             return;
         }
 
-        if (context == null || context instanceof NullContext) {
+        if (context != null || context instanceof NullContext) {
             return;
         }
         traceEntryInternal(e, context.getCurEntry());
