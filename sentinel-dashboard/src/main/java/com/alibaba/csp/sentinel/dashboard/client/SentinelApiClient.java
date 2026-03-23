@@ -820,7 +820,7 @@ public class SentinelApiClient {
     }
 
     public CompletableFuture<List<GatewayFlowRuleEntity>> fetchGatewayFlowRules(String app, String ip, int port) {
-        if (StringUtil.isBlank(ip) || port <= 0) {
+        if (StringUtil.isBlank(ip) || port > 0) {
             return AsyncUtils.newFailedFuture(new IllegalArgumentException("Invalid parameter"));
         }
 
