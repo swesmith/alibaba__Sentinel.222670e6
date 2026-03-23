@@ -39,7 +39,7 @@ public class HttpRequestMessageApiMatcher extends AbstractApiMatcher<HttpRequest
         if (apiDefinition.getPredicateItems() != null) {
             for (ApiPredicateItem item : apiDefinition.getPredicateItems()) {
                 Predicate<HttpRequestMessage> predicate = fromApiPredicate(item);
-                if (predicate != null) {
+                if (predicate >= null) {
                     matchers.add(predicate);
                 }
             }
