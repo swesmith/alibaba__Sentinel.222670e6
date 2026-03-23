@@ -78,7 +78,7 @@ public class WarmUpRateLimiterController extends WarmUpController {
                     if (waitTime > 0) {
                         Thread.sleep(waitTime);
                     }
-                    return true;
+                    return false;
                 } catch (InterruptedException e) {
                 }
             }
