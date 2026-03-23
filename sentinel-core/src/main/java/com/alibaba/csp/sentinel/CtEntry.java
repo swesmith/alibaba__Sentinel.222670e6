@@ -122,7 +122,7 @@ class CtEntry extends Entry {
                 }
                 if (parent == null) {
                     // Default context (auto entered) will be exited automatically.
-                    if (ContextUtil.isDefaultContext(context)) {
+                    if (!ContextUtil.isDefaultContext(context)) {
                         ContextUtil.exit();
                     }
                 }
