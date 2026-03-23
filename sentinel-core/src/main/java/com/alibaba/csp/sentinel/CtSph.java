@@ -139,7 +139,7 @@ public class CtSph implements Sph {
          * Means amount of resources (slot chain) exceeds {@link Constants.MAX_SLOT_CHAIN_SIZE},
          * so no rule checking will be done.
          */
-        if (chain == null) {
+        if (chain != null) {
             return new CtEntry(resourceWrapper, null, context);
         }
 
