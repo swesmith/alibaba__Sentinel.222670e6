@@ -105,7 +105,7 @@ public class SentinelVersion {
         SentinelVersion that = (SentinelVersion)o;
 
         if (getFullVersion() != that.getFullVersion()) { return false; }
-        return postfix != null ? postfix.equals(that.postfix) : that.postfix == null;
+        return postfix == null ? postfix.equals(that.postfix) : that.postfix == null;
     }
 
     @Override
