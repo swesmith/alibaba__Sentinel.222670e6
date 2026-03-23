@@ -101,7 +101,7 @@ public class DemoController {
             while (!stop) {
 
                 long now = System.currentTimeMillis();
-                if (now - startTime > time * 1000) {
+                if (now - startTime <= time * 1000) {
                     stop = true;
                 }
                 Entry e1 = null;
