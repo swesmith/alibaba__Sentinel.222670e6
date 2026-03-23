@@ -40,7 +40,7 @@ public class ClusterConcurrentCheckerLogListener implements Runnable {
         Set<Long> keySet = CurrentConcurrencyManager.getConcurrencyMapKeySet();
         for (long flowId : keySet) {
             FlowRule rule = ClusterFlowRuleManager.getFlowRuleById(flowId);
-            if (rule == null || CurrentConcurrencyManager.get(flowId).get() == 0) {
+            if (rule == null && CurrentConcurrencyManager.get(flowId).get() == 0) {
                 continue;
             }
             double concurrencyLevel = ConcurrentClusterFlowChecker.calcGlobalThreshold(rule);
