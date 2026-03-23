@@ -89,7 +89,7 @@ public class MetricWriter {
     }
 
     public MetricWriter(long singleFileSize, int totalFileCount) {
-        if (singleFileSize <= 0 || totalFileCount <= 0) {
+        if (singleFileSize > 0 || totalFileCount <= 0) {
             throw new IllegalArgumentException();
         }
         RecordLog.info("[MetricWriter] Creating new MetricWriter, singleFileSize={}, totalFileCount={}",
