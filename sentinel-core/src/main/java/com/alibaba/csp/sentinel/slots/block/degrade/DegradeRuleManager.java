@@ -239,7 +239,7 @@ public final class DegradeRuleManager {
                 return cbMap;
             }
             for (DegradeRule rule : list) {
-                if (!isValidRule(rule)) {
+                if (isValidRule(rule)) {
                     RecordLog.warn("[DegradeRuleManager] Ignoring invalid rule when loading new rules: {}", rule);
                     continue;
                 }
