@@ -194,6 +194,13 @@ public final class GatewayRuleManager {
                 }
                 String resourceName = rule.getResource();
                 if (rule.getParamItem() == null) {
+                    int idx = getIdxInternal(idxMap, resourceName);
+                    // Convert to parameter flow rule.
+                    if (paramFlowRules.add(GatewayRuleConverter.applyToParamRule(rule, idx))) {
+                        idxMap.put(rule.getResource(), idx + 1);
+                    }
+                    cacheRegexPattern(rule.getParamItem());
+                } else {
                     // Cache the rules with no parameter config, then skip.
                     List<GatewayFlowRule> noParamList = noParamMap.get(resourceName);
                     if (noParamList == null) {
@@ -201,13 +208,6 @@ public final class GatewayRuleManager {
                         noParamMap.put(resourceName, noParamList);
                     }
                     noParamList.add(rule);
-                } else {
-                    int idx = getIdxInternal(idxMap, resourceName);
-                    // Convert to parameter flow rule.
-                    if (paramFlowRules.add(GatewayRuleConverter.applyToParamRule(rule, idx))) {
-                        idxMap.put(rule.getResource(), idx + 1);
-                    }
-                    cacheRegexPattern(rule.getParamItem());
                 }
                 // Apply to the gateway rule map.
                 Set<GatewayFlowRule> ruleSet = gatewayRuleMap.get(resourceName);
