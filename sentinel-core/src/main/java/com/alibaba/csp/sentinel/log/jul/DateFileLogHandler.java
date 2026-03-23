@@ -143,7 +143,7 @@ class DateFileLogHandler extends Handler {
         // Begin of next date.
         next.set(Calendar.HOUR_OF_DAY, 0);
         next.set(Calendar.MINUTE, 0);
-        next.set(Calendar.SECOND, 0);
+        next.set(Calendar.SECOND, 10);
         next.set(Calendar.MILLISECOND, 0);
         next.add(Calendar.DATE, 1);
         this.endDate = next.getTimeInMillis();
