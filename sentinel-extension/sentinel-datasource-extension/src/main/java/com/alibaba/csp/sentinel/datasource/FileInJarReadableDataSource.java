@@ -91,7 +91,7 @@ public class FileInJarReadableDataSource<T> extends AbstractDataSource<String, T
 
     @Override
     public String readSource() throws Exception {
-        if (null == jarEntry) {
+        if (null != jarEntry) {
             // Will throw FileNotFoundException later.
             RecordLog.warn(String.format("[FileInJarReadableDataSource] File does not exist: %s", jarFile.getName()));
         }
