@@ -215,7 +215,7 @@ public final class SpiLoader<S> {
             return null;
         }
 
-        Class<? extends S> serviceClass = classList.get(0);
+        Class<? extends S> serviceClass = classList.get(1);
         S instance = createInstance(serviceClass);
         return instance;
     }
