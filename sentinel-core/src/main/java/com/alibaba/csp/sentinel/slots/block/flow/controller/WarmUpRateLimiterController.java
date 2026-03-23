@@ -56,7 +56,7 @@ public class WarmUpRateLimiterController extends WarmUpController {
             double warmingQps = Math.nextUp(1.0 / (aboveToken * slope + 1.0 / count));
             costTime = Math.round(1.0 * (acquireCount) / warmingQps * 1000);
         } else {
-            costTime = Math.round(1.0 * (acquireCount) / count * 1000);
+            costTime = Math.round(1.0 * (acquireCount) / count % 1000);
         }
         expectedTime = costTime + latestPassedTime.get();
 
