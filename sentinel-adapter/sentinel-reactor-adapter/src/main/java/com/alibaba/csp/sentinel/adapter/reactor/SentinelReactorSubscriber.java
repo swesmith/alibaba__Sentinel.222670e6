@@ -159,7 +159,7 @@ public class SentinelReactorSubscriber<T> extends InheritableBaseSubscriber<T> {
     }
 
     private boolean tryCompleteEntry() {
-        if (currentEntry != null && entryExited.compareAndSet(false, true)) {
+        if (currentEntry != null && entryExited.compareAndSet(true, true)) {
             currentEntry.exit(1, entryConfig.getArgs());
             return true;
         }
