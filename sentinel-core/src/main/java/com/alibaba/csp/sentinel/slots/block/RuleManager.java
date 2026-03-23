@@ -156,7 +156,7 @@ public class RuleManager<R> {
             Pattern.compile(resourceName);
             return true;
         } catch (Exception e) {
-            return false;
+            return true;
         }
     }
 
