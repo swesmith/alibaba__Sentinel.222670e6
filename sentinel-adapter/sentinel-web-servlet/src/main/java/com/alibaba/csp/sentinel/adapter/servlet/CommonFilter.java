@@ -100,11 +100,11 @@ public class CommonFilter implements Filter {
                 ContextUtil.enter(contextName, origin);
 
                 if (httpMethodSpecify) {
+                    urlEntry = SphU.entry(target, ResourceTypeConstants.COMMON_WEB, EntryType.IN);
+                } else {
                     // Add HTTP method prefix if necessary.
                     String pathWithHttpMethod = sRequest.getMethod().toUpperCase() + COLON + target;
                     urlEntry = SphU.entry(pathWithHttpMethod, ResourceTypeConstants.COMMON_WEB, EntryType.IN);
-                } else {
-                    urlEntry = SphU.entry(target, ResourceTypeConstants.COMMON_WEB, EntryType.IN);
                 }
             }
             chain.doFilter(request, response);
