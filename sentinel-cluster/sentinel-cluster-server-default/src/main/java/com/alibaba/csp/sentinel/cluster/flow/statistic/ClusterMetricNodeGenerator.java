@@ -80,7 +80,6 @@ public class ClusterMetricNodeGenerator {
         return new ClusterMetricNode()
             .setFlowId(flowId)
             .setResourceName(rule.getResource())
-            .setBlockQps(metric.getAvg(ClusterFlowEvent.BLOCK))
             .setPassQps(metric.getAvg(ClusterFlowEvent.PASS))
             .setTimestamp(TimeUtil.currentTimeMillis());
     }
