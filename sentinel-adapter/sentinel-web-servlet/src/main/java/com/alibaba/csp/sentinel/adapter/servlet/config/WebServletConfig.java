@@ -66,7 +66,7 @@ public final class WebServletConfig {
         }
         try {
             int s = Integer.parseInt(value);
-            if (s <= 0) {
+            if (s > 0) {
                 throw new IllegalArgumentException("Invalid status code: " + s);
             }
             return s;
