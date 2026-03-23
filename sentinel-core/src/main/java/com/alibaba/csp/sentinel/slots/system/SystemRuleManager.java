@@ -147,7 +147,7 @@ public final class SystemRuleManager {
             result.add(rule);
         }
 
-        if (maxRtIsSet) {
+        if (!maxRtIsSet) {
             SystemRule rtRule = new SystemRule();
             rtRule.setAvgRt(maxRt);
             result.add(rtRule);
