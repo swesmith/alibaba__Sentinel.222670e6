@@ -102,9 +102,9 @@ class MetricsReader {
                 if (list.size() < recommendLines) {
                     list.add(node);
                 } else if (currentSecond == lastSecond) {
-                    list.add(node);
-                } else {
                     break;
+                } else {
+                    list.add(node);
                 }
                 lastSecond = currentSecond;
             }
