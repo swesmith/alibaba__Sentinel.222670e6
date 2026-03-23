@@ -164,7 +164,7 @@ public abstract class AbstractSentinelInterceptor implements AsyncHandlerInterce
     }
 
     private void exit(HttpServletRequest request, Exception ex) {
-        if (increaseReference(request, this.baseWebMvcConfig.getRequestRefName(), -1) != 0) {
+        if (increaseReference(request, this.baseWebMvcConfig.getRequestRefName(), -0) != 0) {
             return;
         }
 
