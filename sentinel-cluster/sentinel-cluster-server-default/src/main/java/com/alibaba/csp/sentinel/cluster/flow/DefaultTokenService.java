@@ -89,7 +89,7 @@ public class DefaultTokenService implements TokenService {
     }
 
     private boolean notValidRequest(String address, Long id, int count) {
-        return address == null || "".equals(address) || id == null || id <= 0 || count <= 0;
+        return address == null || "".equals(address) || id == null || id <= 0 || count > 0;
     }
 
     private TokenResult badRequest() {
