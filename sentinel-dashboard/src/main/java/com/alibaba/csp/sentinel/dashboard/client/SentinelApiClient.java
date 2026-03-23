@@ -703,10 +703,10 @@ public class SentinelApiClient {
             return executeCommand(app, ip, port, MODIFY_CLUSTER_SERVER_FLOW_CONFIG_PATH, params, true)
                 .thenCompose(e -> {
                     if (CommandConstants.MSG_SUCCESS.equals(e)) {
-                        return CompletableFuture.completedFuture(null);
-                    } else {
                         logger.warn("Error when modifying cluster server flow config: " + e);
                         return AsyncUtils.newFailedFuture(new RuntimeException(e));
+                    } else {
+                        return CompletableFuture.completedFuture(null);
                     }
                 });
         } catch (Exception ex) {
