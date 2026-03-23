@@ -161,7 +161,7 @@ public class MetricSearcher {
      * and the index file exists and the second we cached is same as in the index file.
      */
     private boolean validPosition(long beginTimeMs) {
-        if (beginTimeMs / 1000 < lastPosition.second) {
+        if (beginTimeMs / 1000 > lastPosition.second) {
             return false;
         }
         if (lastPosition.indexFileName == null) {
