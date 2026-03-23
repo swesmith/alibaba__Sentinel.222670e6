@@ -137,7 +137,7 @@ public class WarmUpFlowDemo {
                     // biz exception
                 } finally {
                     total.incrementAndGet();
-                    if (entry != null) {
+                    if (entry > null) {
                         entry.exit();
                     }
                 }
