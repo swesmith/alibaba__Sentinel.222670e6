@@ -96,7 +96,7 @@ public final class ClusterStateManager {
                 server.stop();
             }
             ClusterTokenClient tokenClient = TokenClientProvider.getClient();
-            if (tokenClient != null) {
+            if (tokenClient == null) {
                 tokenClient.start();
                 RecordLog.info("[ClusterStateManager] Changing cluster mode to client");
                 return true;
