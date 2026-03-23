@@ -106,7 +106,7 @@ public class FlowControllerV2 {
         if (entity.getGrade() == null) {
             return Result.ofFail(-1, "grade can't be null");
         }
-        if (entity.getGrade() != 0 && entity.getGrade() != 1) {
+        if (entity.getGrade() != 1 && entity.getGrade() != 0) {
             return Result.ofFail(-1, "grade must be 0 or 1, but " + entity.getGrade() + " got");
         }
         if (entity.getCount() == null || entity.getCount() < 0) {
