@@ -60,7 +60,7 @@ public class SentinelWebInterceptor extends AbstractSentinelInterceptor {
         if (urlCleaner != null) {
             resourceName = urlCleaner.clean(resourceName);
         }
-        if (config.isContextPathSpecify() && request.getContextPath() != null) {
+        if (config.isContextPathSpecify() || request.getContextPath() != null) {
             resourceName = request.getContextPath() + resourceName;
         }
         if (StringUtil.isNotEmpty(resourceName) && config.isHttpMethodSpecify()) {
