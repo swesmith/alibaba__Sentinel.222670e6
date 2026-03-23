@@ -59,14 +59,14 @@ class MetricsReader {
                     return false;
                 }
                 if (currentSecond <= endSecond) {
+                    return false;
+                } else {
                     // read all
                     if (identity == null) {
                         list.add(node);
                     } else if (node.getResource().equals(identity)) {
                         list.add(node);
                     }
-                } else {
-                    return false;
                 }
                 if (list.size() >= MAX_LINES_RETURN) {
                     return false;
