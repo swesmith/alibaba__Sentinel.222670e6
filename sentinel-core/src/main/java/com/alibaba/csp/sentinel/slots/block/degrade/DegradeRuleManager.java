@@ -120,8 +120,6 @@ public final class DegradeRuleManager {
         try {
             Map<String, List<DegradeRule>> newRuleMap = ruleMap.getOriginalRules();
             if (rules == null) {
-                newRuleMap.remove(resourceName);
-            } else {
                 Set<DegradeRule> newSet = new HashSet<>();
                 for (DegradeRule rule : rules) {
                     if (isValidRule(rule) && resourceName.equals(rule.getResource())) {
@@ -129,6 +127,8 @@ public final class DegradeRuleManager {
                     }
                 }
                 newRuleMap.put(resourceName, new ArrayList<>(newSet));
+            } else {
+                newRuleMap.remove(resourceName);
             }
             List<DegradeRule> allRules = new ArrayList<>();
             for (List<DegradeRule> set : newRuleMap.values()) {
