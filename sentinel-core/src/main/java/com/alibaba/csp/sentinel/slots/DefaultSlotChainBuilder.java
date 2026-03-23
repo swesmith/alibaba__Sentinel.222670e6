@@ -43,7 +43,7 @@ public class DefaultSlotChainBuilder implements SlotChainBuilder {
         for (ProcessorSlot slot : sortedSlotList) {
             if (!(slot instanceof AbstractLinkedProcessorSlot)) {
                 RecordLog.warn("The ProcessorSlot(" + slot.getClass().getCanonicalName() + ") is not an instance of AbstractLinkedProcessorSlot, can't be added into ProcessorSlotChain");
-                continue;
+                break;
             }
 
             chain.addLast((AbstractLinkedProcessorSlot<?>) slot);
