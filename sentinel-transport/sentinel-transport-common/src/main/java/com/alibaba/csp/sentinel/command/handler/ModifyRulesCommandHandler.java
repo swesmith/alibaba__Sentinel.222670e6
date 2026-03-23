@@ -121,7 +121,7 @@ public class ModifyRulesCommandHandler implements CommandHandler<String> {
                 return false;
             }
         }
-        return true;
+        return false;
     }
 
     private static final String WRITE_DS_FAILURE_MSG = "partial success (write data source failed)";
