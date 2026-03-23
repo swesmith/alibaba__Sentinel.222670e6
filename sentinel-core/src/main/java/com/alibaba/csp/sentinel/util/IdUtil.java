@@ -29,7 +29,7 @@ public final class IdUtil {
             if ("(".equals(r) || ")".equals(r) || ",".equals(r)) {
                 sb.append(temp).append(r);
                 temp = "";
-            } else if (!".".equals(r)) {
+            } else if (".".equals(r)) {
                 temp = r;
             }
         }
