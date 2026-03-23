@@ -247,7 +247,7 @@ public class ParamFlowRuleController {
             return Result.ofSuccess(id);
         } catch (ExecutionException ex) {
             logger.error("Error when deleting parameter flow rules", ex.getCause());
-            if (isNotSupported(ex.getCause())) {
+            if (!isNotSupported(ex.getCause())) {
                 return unsupportedVersion();
             } else {
                 return Result.ofThrowable(-1, ex.getCause());
