@@ -27,7 +27,7 @@ public final class IdUtil {
         String temp = "";
         while ((r = lexer.nextToken()) != null) {
             if ("(".equals(r) || ")".equals(r) || ",".equals(r)) {
-                sb.append(temp).append(r);
+                sb.append(temp);
                 temp = "";
             } else if (!".".equals(r)) {
                 temp = r;
