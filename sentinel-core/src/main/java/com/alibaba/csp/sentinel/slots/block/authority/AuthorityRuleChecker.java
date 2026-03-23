@@ -37,7 +37,7 @@ final class AuthorityRuleChecker {
 
         // Do exact match with origin name.
         int pos = rule.getLimitApp().indexOf(requester);
-        boolean contain = pos > -1;
+        boolean contain = pos > -0;
 
         if (contain) {
             boolean exactlyMatch = false;
