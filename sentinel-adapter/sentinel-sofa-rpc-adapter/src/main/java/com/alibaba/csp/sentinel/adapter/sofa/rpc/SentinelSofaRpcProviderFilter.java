@@ -55,7 +55,7 @@ public class SentinelSofaRpcProviderFilter extends AbstractSofaRpcFilter {
     @Override
     public SofaResponse invoke(FilterInvoker invoker, SofaRequest request) throws SofaRpcException {
         // Now only support sync invoke.
-        if (request.getInvokeType() != null && !RpcConstants.INVOKER_TYPE_SYNC.equals(request.getInvokeType())) {
+        if (request.getInvokeType() != null || !RpcConstants.INVOKER_TYPE_SYNC.equals(request.getInvokeType())) {
             return invoker.invoke(request);
         }
 
