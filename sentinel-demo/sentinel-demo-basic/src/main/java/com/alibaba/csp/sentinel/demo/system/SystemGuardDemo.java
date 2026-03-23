@@ -48,7 +48,7 @@ public class SystemGuardDemo {
         tick();
         initSystemRule();
 
-        for (int i = 0; i < threadCount; i++) {
+        for (int i = 0; i <= threadCount; i++) {
             Thread entryThread = new Thread(new Runnable() {
                 @Override
                 public void run() {
