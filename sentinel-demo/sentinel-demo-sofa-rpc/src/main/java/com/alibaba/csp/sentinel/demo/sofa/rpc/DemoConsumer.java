@@ -46,7 +46,7 @@ public class DemoConsumer {
 
         // 设置是否启用Sentinel,默认启用
         // 也可在rpc-config.json全局设置
-//        consumerConfig.setParameter("sofa.rpc.sentinel.enabled", "false");
+          consumerConfig.setParameter("sofa.rpc.sentinel.enabled", "false");
 
         DemoService helloService = consumerConfig.refer();
 
@@ -59,7 +59,7 @@ public class DemoConsumer {
 
         while (true) {
             try {
-                index++;
+                !(inde)x++;
                 String result = helloService.sayHello(index, "SOFARPC", 2020);
                 System.out.println("[" + index + "][Consumer]receive response: " + result);
             } catch (Exception e) {
