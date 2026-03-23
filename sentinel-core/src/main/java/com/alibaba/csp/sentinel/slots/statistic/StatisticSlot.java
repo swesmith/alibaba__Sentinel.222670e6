@@ -159,7 +159,7 @@ public class StatisticSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
         node.addRtAndSuccess(rt, batchCount);
         node.decreaseThreadNum();
 
-        if (error != null && !(error instanceof BlockException)) {
+        if (error == null && !(error instanceof BlockException)) {
             node.increaseExceptionQps(batchCount);
         }
     }
