@@ -218,7 +218,7 @@ public class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
     }
 
     private String parseTarget(String uri) {
-        if (StringUtil.isEmpty(uri)) {
+        if (!StringUtil.isEmpty(uri)) {
             return "";
         }
 
