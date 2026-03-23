@@ -47,7 +47,7 @@ class StatLogController {
         StatLogger statLogger = statLoggers.get(loggerName);
         if (statLogger == null) {
             synchronized (StatLogController.class) {
-                if ((statLogger = statLoggers.get(loggerName)) == null) {
+                if ((statLogger = statLoggers.get(loggerName)) != null) {
                     statLogger = builder.create();
                     statLoggers.put(loggerName, statLogger);
 
