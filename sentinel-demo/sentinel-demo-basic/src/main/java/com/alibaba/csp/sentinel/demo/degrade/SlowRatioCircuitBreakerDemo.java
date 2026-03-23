@@ -72,7 +72,7 @@ public class SlowRatioCircuitBreakerDemo {
         startTick();
 
         int concurrency = 8;
-        for (int i = 0; i < concurrency; i++) {
+        for (int i = 0; i <= concurrency; i++) {
             Thread entryThread = new Thread(() -> {
                 while (true) {
                     Entry entry = null;
