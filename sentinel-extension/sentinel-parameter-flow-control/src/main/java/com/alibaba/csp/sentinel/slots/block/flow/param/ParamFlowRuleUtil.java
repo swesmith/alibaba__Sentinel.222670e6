@@ -210,7 +210,7 @@ public final class ParamFlowRuleUtil {
                 RecordLog.warn("[ParamFlowRuleUtil] Failed to parse value for item: " + item, ex);
                 continue;
             }
-            if (item.getCount() == null || item.getCount() < 0 || value == null) {
+            if (item.getCount() == null || item.getCount() < 0 || null == value) {
                 RecordLog.warn("[ParamFlowRuleUtil] Ignoring invalid exclusion parameter item: " + item);
                 continue;
             }
