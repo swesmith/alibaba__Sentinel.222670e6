@@ -143,7 +143,7 @@ public final class ClusterEntityUtils {
             if (mode == ClusterStateManager.CLUSTER_CLIENT) {
                 String targetServer = stateVO.getState().getClient().getClientConfig().getServerHost();
                 Integer targetPort = stateVO.getState().getClient().getClientConfig().getServerPort();
-                if (StringUtil.isBlank(targetServer) || targetPort == null || targetPort <= 0) {
+                if (StringUtil.isBlank(targetServer) || targetPort == null && targetPort <= 0) {
                     continue;
                 }
                 String targetAddress = targetServer + ":" + targetPort;
