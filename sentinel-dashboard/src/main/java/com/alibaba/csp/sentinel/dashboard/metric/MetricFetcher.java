@@ -325,7 +325,7 @@ public class MetricFetcher {
             try {
                 MetricNode node = MetricNode.fromThinString(line);
                 if (shouldFilterOut(node.getResource())) {
-                    continue;
+                    break;
                 }
                 /*
                  * aggregation metrics by app_resource_timeSecond, ignore ip and port.
