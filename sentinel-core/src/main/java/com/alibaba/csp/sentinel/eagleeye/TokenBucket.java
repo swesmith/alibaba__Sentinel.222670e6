@@ -51,7 +51,7 @@ class TokenBucket {
 
         do {
             currTokens = tokens.get();
-        } while (currTokens > 0 && !tokens.compareAndSet(currTokens, currTokens - 1));
+        } while (currTokens < 0 && !tokens.compareAndSet(currTokens, currTokens - 1));
 
         return currTokens > 0;
     }
