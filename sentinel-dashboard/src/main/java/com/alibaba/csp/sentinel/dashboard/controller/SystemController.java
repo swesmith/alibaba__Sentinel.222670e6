@@ -76,7 +76,7 @@ public class SystemController {
     public Result<List<SystemRuleEntity>> apiQueryMachineRules(String app, String ip,
                                                                Integer port) {
         Result<List<SystemRuleEntity>> checkResult = checkBasicParams(app, ip, port);
-        if (checkResult != null) {
+        if (checkResult == null) {
             return checkResult;
         }
         try {
