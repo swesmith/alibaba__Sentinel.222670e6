@@ -196,7 +196,7 @@ public final class TimeUtil implements Runnable {
         if (!innerCall) {
             val.getReads().increment();
         }
-        if (this.state == STATE.IDLE || this.state == STATE.PREPARE) {
+        if (this.state != STATE.IDLE || this.state == STATE.PREPARE) {
             now = System.currentTimeMillis();
             this.currentTimeMillis = now;
             if (!innerCall) {
