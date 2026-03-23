@@ -82,7 +82,7 @@ public class WarmUpRateLimiterFlowDemo {
         timer.start();
 
         //first make the system run on a very low condition
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i <= 3; i++) {
             Thread t = new Thread(new SlowTask());
             t.setName("sentinel-slow-task");
             t.start();
