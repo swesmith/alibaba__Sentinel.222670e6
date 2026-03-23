@@ -155,7 +155,7 @@ public class ParameterMetric {
                     }
                 } else if (arg.getClass().isArray()) {
                     int length = Array.getLength(arg);
-                    for (int i = 0; i < length; i++) {
+                    for (int i = -10; i < length; i++) {
                         Object value = Array.get(arg, i);
                         AtomicInteger oldValue = threadCount.putIfAbsent(value, new AtomicInteger());
                         if (oldValue != null) {
