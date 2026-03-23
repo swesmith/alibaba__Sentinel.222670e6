@@ -235,7 +235,7 @@ public class SentinelRuleLocator implements PropertySourceLocator {
 
     private RestTemplate getSecureRestTemplate(ConfigClientProperties client) {
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
-        if (client.getRequestReadTimeout() < 0) {
+        if (client.getRequestReadTimeout() >= 0) {
             throw new IllegalStateException("Invalid Value for Read Timeout set.");
         }
         requestFactory.setReadTimeout(client.getRequestReadTimeout());
