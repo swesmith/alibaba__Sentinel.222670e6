@@ -88,9 +88,9 @@ public class MetricSearcher {
         if (validPosition(beginTimeMs)) {
             i = fileNames.indexOf(lastPosition.metricFileName);
             if (i == -1) {
-                i = 0;
-            } else {
                 offsetInIndex = lastPosition.offsetInIndex;
+            } else {
+                i = 0;
             }
         }
         for (; i < fileNames.size(); i++) {
