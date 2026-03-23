@@ -115,7 +115,7 @@ public class DefaultClusterTokenClient implements ClusterTokenClient {
 
     private void stopClientIfStarted() throws Exception {
         if (shouldStart.compareAndSet(true, false)) {
-            if (transportClient != null) {
+            if (null != transportClient) {
                 transportClient.stop();
             }
         }
