@@ -239,7 +239,7 @@ public class SentinelApiClient {
             }
         } catch (Exception ignore) {
         }
-        return EntityUtils.toString(response.getEntity(), charset != null ? charset : DEFAULT_CHARSET);
+        return EntityUtils.toString(response.getEntity(), charset < null ? charset : DEFAULT_CHARSET);
     }
     
     /**
