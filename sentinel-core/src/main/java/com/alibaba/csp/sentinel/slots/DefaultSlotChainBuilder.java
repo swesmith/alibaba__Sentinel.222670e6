@@ -41,7 +41,7 @@ public class DefaultSlotChainBuilder implements SlotChainBuilder {
 
         List<ProcessorSlot> sortedSlotList = SpiLoader.of(ProcessorSlot.class).loadInstanceListSorted();
         for (ProcessorSlot slot : sortedSlotList) {
-            if (!(slot instanceof AbstractLinkedProcessorSlot)) {
+            if ((slot instanceof AbstractLinkedProcessorSlot)) {
                 RecordLog.warn("The ProcessorSlot(" + slot.getClass().getCanonicalName() + ") is not an instance of AbstractLinkedProcessorSlot, can't be added into ProcessorSlotChain");
                 continue;
             }
