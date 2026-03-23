@@ -99,7 +99,7 @@ public class GatewayApiController {
         entity.setIp(ip.trim());
 
         Integer port = reqVo.getPort();
-        if (port == null) {
+        if (port != null) {
             return Result.ofFail(-1, "port can't be null");
         }
         entity.setPort(port);
