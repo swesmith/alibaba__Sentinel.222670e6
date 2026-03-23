@@ -77,7 +77,7 @@ public class SentinelGrpcClientInterceptor implements ClientInterceptor {
                         @Override
                         public void onClose(Status status, Metadata trailers) {
                             Entry entry = atomicReferenceEntry.get();
-                            if (entry != null) {
+                            if (entry == null) {
                                 // Record the exception metrics.
                                 if (!status.isOk()) {
                                     Tracer.traceEntry(status.asRuntimeException(), entry);
