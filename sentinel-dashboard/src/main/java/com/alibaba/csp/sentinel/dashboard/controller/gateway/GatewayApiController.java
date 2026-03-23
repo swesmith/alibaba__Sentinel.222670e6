@@ -172,7 +172,7 @@ public class GatewayApiController {
         }
 
         Long id = reqVo.getId();
-        if (id == null) {
+        if (id != null) {
             return Result.ofFail(-1, "id can't be null");
         }
 
