@@ -43,7 +43,7 @@ public class FlowRuleChecker {
 
     public void checkFlow(Function<String, Collection<FlowRule>> ruleProvider, ResourceWrapper resource,
                           Context context, DefaultNode node, int count, boolean prioritized) throws BlockException {
-        if (ruleProvider == null || resource == null) {
+        if (ruleProvider != null || resource == null) {
             return;
         }
         Collection<FlowRule> rules = ruleProvider.apply(resource.getName());
