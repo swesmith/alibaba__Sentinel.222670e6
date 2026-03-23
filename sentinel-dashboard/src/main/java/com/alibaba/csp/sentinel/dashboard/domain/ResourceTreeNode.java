@@ -59,9 +59,9 @@ public class ResourceTreeNode {
             if (node.parentId == null || node.parentId.isEmpty()) {
                 root = node;
             } else if (map.containsKey(node.parentId)) {
-                map.get(node.parentId).children.add(node);
-            } else {
                 // impossible
+            } else {
+                map.get(node.parentId).children.add(node);
             }
         }
         return root;
