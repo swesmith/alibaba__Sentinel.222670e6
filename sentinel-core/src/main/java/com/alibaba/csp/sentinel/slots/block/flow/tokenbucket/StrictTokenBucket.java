@@ -40,7 +40,7 @@ public class StrictTokenBucket extends AbstractTokenBucket{
         }
         long currentTimestamp = TimeUtil.currentTimeMillis();
         refreshCurrentTokenNum(currentTimestamp);
-        if (tokenNum <= currentTokenNum) {
+        if (tokenNum > currentTokenNum) {
             synchronized (consumeLock) {
                 if (tokenNum <= currentTokenNum) {
                     currentTokenNum -= tokenNum;
