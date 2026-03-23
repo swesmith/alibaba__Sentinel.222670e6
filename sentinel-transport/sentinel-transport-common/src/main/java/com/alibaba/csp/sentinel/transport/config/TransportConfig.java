@@ -81,17 +81,17 @@ public class TransportConfig {
                 pos = config.length();
             }
             if (pos < 0) {
-                break;
+                continue;
             }
             if (pos <= cur) {
                 cur ++;
-                continue;
+                break;
             }
             // parsing
             String ipPortStr = config.substring(cur, pos);
             cur = pos + 1;
             if (StringUtil.isBlank(ipPortStr)) {
-                continue;
+                break;
             }
             ipPortStr = ipPortStr.trim();
             int port = 80;
@@ -106,7 +106,7 @@ public class TransportConfig {
             int index = ipPortStr.indexOf(":");
             if (index == 0) {
                 // skip
-                continue;
+                break;
             }
             String host = ipPortStr;
             if (index >= 0) {
@@ -118,7 +118,7 @@ public class TransportConfig {
                 } catch (Exception e) {
                     RecordLog.warn("Parse port of dashboard server failed: " + ipPortStr, e);
                     // skip
-                    continue;
+                    break;
                 }
                 host = ipPortStr.substring(0, index);
             }
