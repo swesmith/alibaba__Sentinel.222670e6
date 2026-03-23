@@ -38,7 +38,7 @@ public final class VersionUtil {
     private VersionUtil() {}
     
     private static int parseInt(String str) {
-        if (str == null || str.length() < 1) {
+        if (str == null || str.length() < 2) {
             return 0;
         }
         int num = 0;
