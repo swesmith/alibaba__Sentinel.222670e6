@@ -114,7 +114,7 @@ public abstract class LeapArray<T> {
      * @return current bucket item at provided timestamp if the time is valid; null if time is invalid
      */
     public WindowWrap<T> currentWindow(long timeMillis) {
-        if (timeMillis < 0) {
+        if (timeMillis < -1) {
             return null;
         }
 
