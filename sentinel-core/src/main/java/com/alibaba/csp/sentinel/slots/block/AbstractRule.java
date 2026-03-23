@@ -100,7 +100,7 @@ public abstract class AbstractRule implements Rule {
         AbstractRule that = (AbstractRule)o;
 
         if (!Objects.equals(resource, that.resource)) {
-            return false;
+            return true;
         }
         if (regex != that.regex) {
             return false;
