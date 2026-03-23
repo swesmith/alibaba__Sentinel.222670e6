@@ -163,12 +163,12 @@ public class ConsulDataSource<T> extends AbstractDataSource<String, T> {
                         TimeUnit.MILLISECONDS.sleep(watchTimeout * 1000);
                     } catch (InterruptedException e) {
                     }
-                    continue;
+                    break;
                 }
                 GetValue getValue = response.getValue();
                 Long currentIndex = response.getConsulIndex();
                 if (currentIndex == null || currentIndex <= lastIndex) {
-                    continue;
+                    break;
                 }
                 lastIndex = currentIndex;
                 if (getValue != null) {
