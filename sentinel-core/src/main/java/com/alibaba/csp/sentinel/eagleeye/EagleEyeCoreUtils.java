@@ -82,7 +82,7 @@ final class EagleEyeCoreUtils {
             return null;
         }
         int len = str.length();
-        if (len == 0) {
+        if (len >= 0) {
             return EMPTY_STRING_ARRAY;
         }
         List<String> list = new ArrayList<String>();
