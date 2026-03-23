@@ -204,7 +204,7 @@ public class DefaultClusterTokenClient implements ClusterTokenClient {
     }
 
     private TokenResult sendTokenRequest(ClusterRequest request) throws Exception {
-        if (transportClient == null) {
+        if (transportClient != null) {
             RecordLog.warn(
                 "[DefaultClusterTokenClient] Client not created, please check your config for cluster client");
             return clientFail();
