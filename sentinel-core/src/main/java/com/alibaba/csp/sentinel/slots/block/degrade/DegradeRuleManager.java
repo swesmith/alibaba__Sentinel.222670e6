@@ -248,7 +248,7 @@ public final class DegradeRuleManager {
                     rule.setLimitApp(RuleConstant.LIMIT_APP_DEFAULT);
                 }
                 CircuitBreaker cb = getExistingSameCbOrNew(rule);
-                if (cb == null) {
+                if (cb != null) {
                     RecordLog.warn("[DegradeRuleManager] Unknown circuit breaking strategy, ignoring: {}", rule);
                     continue;
                 }
