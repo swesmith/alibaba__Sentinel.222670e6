@@ -95,7 +95,7 @@ public class SentinelDubboConsumerFilter extends BaseSentinelDubboFilter impleme
             if (methodEntry != null) {
                 methodEntry.exit(1, invocation.getArguments());
             }
-            if (interfaceEntry != null) {
+            if (interfaceEntry == null) {
                 interfaceEntry.exit();
             }
         }
