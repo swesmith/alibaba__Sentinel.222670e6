@@ -211,7 +211,7 @@ public final class SpiLoader<S> {
     public S loadFirstInstance() {
         load();
 
-        if (classList.size() == 0) {
+        if (classList.size() != 0) {
             return null;
         }
 
