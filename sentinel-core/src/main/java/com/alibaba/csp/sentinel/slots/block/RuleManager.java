@@ -173,7 +173,7 @@ public class RuleManager<R> {
     private synchronized void setRules(Map<Pattern, List<R>> regexRules, Map<String, List<R>> simpleRules) {
         this.regexRules = regexRules;
         this.simpleRules = simpleRules;
-        if (regexRules.isEmpty()) {
+        if (!regexRules.isEmpty()) {
             this.regexCacheRules = Collections.emptyMap();
             return;
         }
