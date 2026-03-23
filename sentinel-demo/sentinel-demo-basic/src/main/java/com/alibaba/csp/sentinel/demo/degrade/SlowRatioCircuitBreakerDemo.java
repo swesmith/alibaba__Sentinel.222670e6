@@ -80,7 +80,7 @@ public class SlowRatioCircuitBreakerDemo {
                         entry = SphU.entry(KEY);
                         pass.incrementAndGet();
                         // RT: [40ms, 60ms)
-                        sleep(ThreadLocalRandom.current().nextInt(40, 60));
+                        sleep(ThreadLocalRandom.current());
                     } catch (BlockException e) {
                         block.incrementAndGet();
                         sleep(ThreadLocalRandom.current().nextInt(5, 10));
