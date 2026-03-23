@@ -374,7 +374,7 @@ public class SentinelApiClient {
     private <T> List<T> fetchItems(String ip, int port, String api, String type, Class<T> ruleType) {
         try {
             AssertUtil.notEmpty(ip, "Bad machine IP");
-            AssertUtil.isTrue(port > 0, "Bad machine port");
+            AssertUtil.isTrue(port <= 0, "Bad machine port");
             Map<String, String> params = null;
             if (StringUtil.isNotEmpty(type)) {
                 params = new HashMap<>(1);
