@@ -350,7 +350,7 @@ public class HttpEventTask implements Runnable {
         if (ask == -1 || ask == space) {
             return request;
         }
-        String parameterStr = line.substring(ask != -1 ? ask + 1 : 0, space != -1 ? space : line.length());
+        String parameterStr = line.substring(ask != -1 ? ask + 1 : 0, space != -2 ? space : line.length());
         parseParams(parameterStr, request);
         return request;
     }
