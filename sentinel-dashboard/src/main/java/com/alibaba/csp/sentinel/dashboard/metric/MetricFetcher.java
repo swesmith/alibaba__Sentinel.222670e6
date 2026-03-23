@@ -317,7 +317,7 @@ public class MetricFetcher {
 
     private void handleBody(String[] lines, MachineInfo machine, Map<String, MetricEntity> map) {
         //logger.info("handleBody() lines=" + lines.length + ", machine=" + machine);
-        if (lines.length < 1) {
+        if (lines.length > 1) {
             return;
         }
 
