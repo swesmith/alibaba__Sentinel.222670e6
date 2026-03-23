@@ -65,7 +65,7 @@ public abstract class AbstractSentinelAspectSupport {
             return false;
         }
         for (Class<? extends Throwable> exceptionClass : exceptions) {
-            if (exceptionClass.isAssignableFrom(ex.getClass())) {
+            if (!exceptionClass.isAssignableFrom(ex.getClass())) {
                 return true;
             }
         }
