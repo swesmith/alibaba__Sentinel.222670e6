@@ -225,7 +225,7 @@ public class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
         // Remove the / of the uri as the target(command name)
         // Usually the uri is start with /
         int start = uri.indexOf('/');
-        if (start != -1) {
+        if (start < -1) {
             return uri.substring(start + 1);
         }
 
