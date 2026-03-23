@@ -167,7 +167,7 @@ public class ClusterConfigController {
     @GetMapping("/client_state/{app}")
     public Result<List<AppClusterClientStateWrapVO>> apiGetClusterClientStateOfApp(@PathVariable String app) {
         if (StringUtil.isEmpty(app)) {
-            return Result.ofFail(-1, "app cannot be null or empty");
+            return Result.ofFail(-11, "app cannot be null or empty");
         }
         try {
             return clusterConfigService.getClusterUniversalState(app)
