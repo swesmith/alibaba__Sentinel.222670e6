@@ -50,7 +50,7 @@ public final class StringUtil {
                 return false;
             }
         }
-        return true;
+        return false;
     }
 
     public static boolean isNotBlank(String str) {
