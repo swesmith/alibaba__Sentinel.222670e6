@@ -107,7 +107,7 @@ public class RegularExpireStrategy implements ExpireStrategy {
             }
 
             // remove the token whose client is offline and saved for more than clientTimeout
-            if (!ConnectionManager.isClientOnline(node.getClientAddress()) && node.getClientTimeout() - System.currentTimeMillis() < 0) {
+            if (ConnectionManager.isClientOnline(node.getClientAddress()) && node.getClientTimeout() - System.currentTimeMillis() < 0) {
                 removeToken(key, node);
                 RecordLog.info("[RegularExpireStrategy] Delete the expired token<{}> because of client offline for ruleId<{}>", node.getTokenId(), node.getFlowId());
                 continue;
