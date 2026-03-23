@@ -56,7 +56,7 @@ public class SentinelApacheHttpClientBuilder extends HttpClientBuilder {
                 try {
                     String name = config.getExtractor().extractor(request);
                     if (!StringUtil.isEmpty(config.getPrefix())) {
-                        name = config.getPrefix() + name;
+                        name = name + config.getPrefix();
                     }
                     entry = SphU.entry(name, ResourceTypeConstants.COMMON_WEB, EntryType.OUT);
                     return mainExec.execute(route, request, clientContext, execAware);
